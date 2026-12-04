@@ -78,3 +78,23 @@ Additional isolated sensitivity controls vary the **supplied** roof-damage fixtu
 by .75/1/1.25 and existing-roof RUL by 6/8/10 years. These controls do not implement
 a wind/fragility producer. They make upstream damage uncertainty and the timing of
 the first baseline replacement explicit, in addition to the eight controls above.
+
+## Status updates — December 4, 2026
+
+These rows supersede the table above where they differ. Details are in [FINAL_DECISIONS.md](FINAL_DECISIONS.md).
+
+| Area | Status | Rule |
+| --- | --- | --- |
+| Horizon / rate / terminal | APPROVED | 2026–2050 (25 periods), 2% real, no terminal credit (CADENCE); configurable |
+| Dollar basis | APPROVED | 2026 $; BLS CPI-U all items; partial-year 2026 mean labelled |
+| AEL | APPROVED | CADENCE trapezoidal RP10–RP500 integral with provisional endpoints, as exact node masses |
+| Hazard source | APPROVED | CADENCE CONUS404 GEV + CADENCE annual climate factors; magnitude flagged for CADENCE owners |
+| Metal/tile proxies | APPROVED (low confidence) | CADENCE v1.0.0: WSF1 / SERBL / MSF1 |
+| Interior and contents | APPROVED (provisional) | Hazus damage states → opening → water (depth calibrated to HAZUS contents) → Abreu eqs 2–3 |
+| Exposure | APPROVED | Hazus 6 RES1 $/ft², Table 8-7 interior shares, contents 50%; location factor 1 unless supplied |
+| Loss of use | APPROVED | HAZUS loss-of-use days × HUD county/bedroom rate |
+| Double counting | APPROVED | CADENCE roof repair (roof cost × ratio) + separate interior/contents; no HAZUS building total × house value |
+| Disposal | APPROVED | Replacement tear-off + storm-repair roof debris, EREF tipping only |
+| BCR / payback | APPROVED | Derived from the reconciled component table |
+| Installed / maintenance costs | SYNTHETIC | Scenario placeholders until Portfolio installed_cost_overrides are supplied |
+| EUL | APPROVED | Shared roofing_lbs typical service life, rounded; in-kind at burnout (Portfolio) |

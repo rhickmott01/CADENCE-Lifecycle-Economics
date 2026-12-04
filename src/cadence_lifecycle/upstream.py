@@ -56,6 +56,38 @@ def load_material_mass(cadence_root: Path, mass_path: Path,
     )
 
 
+def resolve_climate_factors(cadence_root: Path, climate_path: Path, keys: pl.DataFrame) -> pl.DataFrame:
+    """CADENCE's own annual wind climate-scale resolution (baseline/source/extrapolation rules)."""
+    return _call(cadence_root, "climate_factors", path=str(Path(climate_path).resolve()),
+                 keys=keys.select("wind_grid_id", "year").to_dicts())
+
+
+def cadence_integrate_damage_matrix(cadence_root: Path, damages: list[list[float]]) -> list[float]:
+    """CADENCE's RP10-RP500 trapezoidal AEP integral with provisional bounded tails."""
+    return _call(cadence_root, "integrate", damages=damages)["expected"].to_list()
+
+
+def _load_vulnerability(root: Path) -> dict:
+    """Load CADENCE fragility/climate/vulnerability source without package initializers."""
+    import importlib.util
+    import types
+    for package in ("cadence.reference_data", "cadence.vulnerability"):
+        if package not in sys.modules:
+            module = types.ModuleType(package)
+            module.__path__ = [str(root / "src" / package.replace(".", "/"))]
+            sys.modules[package] = module
+    loaded = {}
+    for qualified, rel in (("cadence.reference_data.fragility", "reference_data/fragility.py"),
+                           ("cadence.reference_data.climate_delta", "reference_data/climate_delta.py"),
+                           ("cadence.vulnerability.expected_damage", "vulnerability/expected_damage.py")):
+        spec = importlib.util.spec_from_file_location(qualified, root / "src/cadence" / rel)
+        module = importlib.util.module_from_spec(spec)
+        sys.modules[qualified] = module
+        spec.loader.exec_module(module)
+        loaded[qualified.rsplit(".", 1)[1]] = module
+    return loaded
+
+
 def _main():
     import importlib.util
     import types
@@ -66,6 +98,20 @@ def _main():
         module = types.ModuleType(package)
         module.__path__ = [str(root / "src" / package.replace(".", "/"))]
         sys.modules[package] = module
+    if operation in ("climate_factors", "integrate"):
+        import numpy as np
+        vulnerability = _load_vulnerability(root)
+        payload = json.load(sys.stdin)
+        if operation == "climate_factors":
+            keys = pl.DataFrame(payload["keys"]).with_columns(
+                pl.col("wind_grid_id").cast(pl.UInt64), pl.col("year").cast(pl.Int64))
+            result = vulnerability["climate_delta"].resolve_climate_scale_factors(Path(payload["path"]), keys)
+        else:
+            expected = vulnerability["expected_damage"].integrate_damage_matrix(
+                np.asarray(payload["damages"], dtype=float))
+            result = pl.DataFrame({"expected": expected.tolist()})
+        print(result.write_json())
+        return
     loaded = {}
     for name in ("contracts", "materials", "externalities"):
         qualified = f"cadence.economics.{name}"

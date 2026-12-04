@@ -125,3 +125,16 @@ annual days. Remaining production blockers are calibrated rain/breach/capacity
 and exposure inputs, approved material/scenario mappings, nonoverlapping upstream
 loss channels, and horizon/repair/terminal reconciliation. No production dashboard,
 stock-flow state or adoption logic was changed.
+
+## Final decisions and adjustable model — December 4, 2026
+
+The user answered the outstanding questions in session; see [FINAL_DECISIONS.md](FINAL_DECISIONS.md),
+which supersedes conflicting scope above. In short: match CADENCE financial conventions
+(2026–2050, 2% real, no terminal credit), use 2026 dollars via CPI-U, keep CADENCE roof
+repair, and add interior and contents damage through a HAZUS-calibrated
+[wind-to-water bridge](wind_water_bridge.md). Loss of use uses HAZUS days × HUD rates,
+storm-repair debris disposal is added, and the hazard is CADENCE's GEV with its tail.
+The model is configured by scenario files for any houses and localities (`scenario.py`,
+`model.py`); Durham is the example. When in doubt, align with CADENCE_Portfolio_Mapping and
+keep it simple. Findings for CADENCE owners (GEV gust magnitude, fragility loader cast bug)
+are recorded in the decisions file.

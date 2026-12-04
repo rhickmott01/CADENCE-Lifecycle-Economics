@@ -1,0 +1,6 @@
+damage_state,damage_state_name,roof_cover_failure_lower,roof_cover_failure_upper,roof_cover_failure_representative,deck_rule,deck_panels_lower,deck_panels_upper,deck_fraction_lower,deck_fraction_upper,water_entry,source,representative_rule
+0,No damage or very minor,0.0,0.02,0.0,none,0,0,0.0,0.0,false,"FEMA Hazus Hurricane Technical Manual 4.2.3 Table 5-44 p5-174/175: 'no or very limited water penetration'","No water entry; consistent with Hazus Sec. 8.1.4.1 f2 term (small cover loss leaves underlayment intact)"
+1,Minor,0.02,0.15,0.085,none,0,0,0.0,0.0,true,"FEMA Hazus Hurricane Technical Manual 4.2.3 Table 5-44 p5-175","Midpoint of cover-failure range; no deck failure"
+2,Moderate,0.15,0.50,0.325,panels,1,3,,,true,"FEMA Hazus Hurricane Technical Manual 4.2.3 Table 5-44 p5-175","Cover midpoint; 2 of 1-3 deck panels (4x8 ft = 32 ft2 each)"
+3,Severe,0.50,1.00,0.75,panels_to_fraction,3,,,0.25,true,"FEMA Hazus Hurricane Technical Manual 4.2.3 Table 5-44 p5-175","Cover midpoint of >50%; deck midpoint between 3 panels and 25% of roof area"
+4,Destruction,0.50,1.00,1.0,fraction,,,0.25,1.0,true,"FEMA Hazus Hurricane Technical Manual 4.2.3 Table 5-44 p5-175","Complete cover loss; deck midpoint of >25%; Hazus Sec. 8.1.4.1 treats interior as fully replaced at 25% sheathing loss"

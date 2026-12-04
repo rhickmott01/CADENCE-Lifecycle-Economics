@@ -1,0 +1,7 @@
+component,share_of_building_value,source,note
+ceiling,0.087272727,"FEMA Hazus Hurricane Technical Manual 4.2.3 Table 8-7 p8-5/8-6 (default one-story 'Interiors' 32%)","Interiors 32% split ceiling:partitions:floor = 15:25:15 (existing lifecycle demonstration proportions; assumption)"
+partitions,0.145454545,"FEMA Hazus Hurricane Technical Manual 4.2.3 Table 8-7 (Interiors 32%)","Interiors 32% split 15:25:15 (assumption)"
+floor,0.087272727,"FEMA Hazus Hurricane Technical Manual 4.2.3 Table 8-7 (Interiors 32%)","Interiors 32% split 15:25:15 (assumption)"
+cabinets,0.04,"FEMA Hazus Hurricane Technical Manual 4.2.3 Table 8-7 ('Specialties' 4%)","Specialties treated as cabinets/kitchen"
+electrical,0.03,"FEMA Hazus Hurricane Technical Manual 4.2.3 Table 8-7 ('Electrical' 3%)",""
+contents,0.50,"FEMA Hazus Inventory Technical Manual (Hazus 6.0) Table 6-10 p6-11 (RES1 contents 50% of structure value)","Also Hazus Hurricane Technical Manual Sec. 8.3.1: contents value per ft2 is 50% of building value"

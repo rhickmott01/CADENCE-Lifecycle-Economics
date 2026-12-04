@@ -1,0 +1,141 @@
+{
+  "scenario_id": "nc_two_house_example_v1",
+  "description": "Example only: two Hazus RES1 house types in two North Carolina localities (Durham inland, Wilmington coastal) to demonstrate multi-asset configuration.",
+  "data_status": "illustrative",
+  "housing_source_year": 2025,
+  "baseline_option_id": "BASELINE_CURRENT",
+  "financial": {
+    "decision_year": 2026,
+    "horizon_years": 25,
+    "real_discount_rate": 0.02,
+    "base_dollar_year": 2026,
+    "terminal_policy": "none",
+    "climate_scaling": "cadence_annual_factors"
+  },
+  "water": {
+    "covering_leakage_fraction": 0.05,
+    "total_capacity_mm": 6.35,
+    "capacity_proportions": {
+      "ceiling": 0.5,
+      "partitions": 0.3,
+      "contents": 1.0,
+      "floor": 0.2
+    },
+    "calibration_building_type": "WSF1",
+    "calibration_ages": [
+      1,
+      5,
+      10,
+      15,
+      20,
+      25,
+      30
+    ],
+    "calibration_wind_min_mph": 60.0,
+    "calibration_wind_max_mph": 200.0,
+    "admitted_rain_mm_override": null
+  },
+  "data_paths": {
+    "gev_return_periods_csv": "~/Downloads/gev_return_periods.csv",
+    "wind_climate_scaling_parquet": "~/Downloads/wind_climate_scaling.parquet",
+    "fragility_root": "~/Library/CloudStorage/Box-Box/Fragility_Curves/iecc2021",
+    "shared_reference_root": "../cadence_shared_data/reference_data",
+    "cadence_root": "../CADENCE"
+  },
+  "assets": [
+    {
+      "asset_id": "durham_res1_avg_1story",
+      "latitude": 35.994,
+      "longitude": -78.8986,
+      "county_fips": "37063",
+      "state_code": "NC",
+      "climate_zone": "4A",
+      "terrain_id": 3,
+      "house": {
+        "house_type_id": "RES1_Average_One-story_1800sqft",
+        "construction_class": "Average",
+        "height_class": "One-story",
+        "basement": "none",
+        "floor_area_sqft": 1800.0,
+        "roof_area_sqft": 2000.0,
+        "bedrooms": "Two-Bedroom",
+        "location_cost_factor": 1.0,
+        "location_cost_factor_source": "not_applied_national_average"
+      },
+      "existing_material_id": "Architectural Asphalt Shingles",
+      "existing_official_material_id": "OFFICIAL_ASPHALT",
+      "existing_roof_age_years": 12,
+      "existing_eul_years": 28
+    },
+    {
+      "asset_id": "wilmington_res1_custom_2story",
+      "latitude": 34.2257,
+      "longitude": -77.9447,
+      "county_fips": "37129",
+      "state_code": "NC",
+      "climate_zone": "3A",
+      "terrain_id": 3,
+      "house": {
+        "house_type_id": "RES1_Custom_Two-story_2600sqft",
+        "construction_class": "Custom",
+        "height_class": "Two-story",
+        "basement": "none",
+        "floor_area_sqft": 2600.0,
+        "roof_area_sqft": 1500.0,
+        "bedrooms": "Three-Bedroom",
+        "location_cost_factor": 1.0,
+        "location_cost_factor_source": "not_applied_national_average"
+      },
+      "existing_material_id": "Architectural Asphalt Shingles",
+      "existing_official_material_id": "OFFICIAL_ASPHALT",
+      "existing_roof_age_years": 18,
+      "existing_eul_years": 28
+    }
+  ],
+  "options": [
+    {
+      "option_id": "BASELINE_CURRENT",
+      "timing": "at_burnout",
+      "material_id": null,
+      "official_material_id": null,
+      "new_eul_years": null,
+      "installed_cost_per_sqft": 6.0,
+      "maintenance_per_sqft_year": 0.06,
+      "cost_dollar_year": 2026,
+      "cost_source": "SYNTHETIC placeholder (pilot 12k/2000 ft2, 120/yr); supply Portfolio installed_cost_overrides"
+    },
+    {
+      "option_id": "NEW_ASPHALT",
+      "timing": "now",
+      "material_id": "Architectural Asphalt Shingles",
+      "official_material_id": "OFFICIAL_ASPHALT",
+      "new_eul_years": 28,
+      "installed_cost_per_sqft": 6.0,
+      "maintenance_per_sqft_year": 0.06,
+      "cost_dollar_year": 2026,
+      "cost_source": "SYNTHETIC placeholder (pilot); EUL = shared roofing_lbs typical_service_life 27.5 rounded half away from zero"
+    },
+    {
+      "option_id": "NEW_METAL",
+      "timing": "now",
+      "material_id": "Metal Roofing",
+      "official_material_id": "OFFICIAL_METAL",
+      "new_eul_years": 55,
+      "installed_cost_per_sqft": 12.5,
+      "maintenance_per_sqft_year": 0.04,
+      "cost_dollar_year": 2026,
+      "cost_source": "SYNTHETIC placeholder (pilot 25k/2000 ft2, 80/yr); EUL = shared roofing_lbs typical_service_life 55"
+    },
+    {
+      "option_id": "NEW_TILE",
+      "timing": "now",
+      "material_id": "Concrete Tile",
+      "official_material_id": "OFFICIAL_TILE",
+      "new_eul_years": 45,
+      "installed_cost_per_sqft": 15.0,
+      "maintenance_per_sqft_year": 0.05,
+      "cost_dollar_year": 2026,
+      "cost_source": "SYNTHETIC placeholder (no observed tile price; Portfolio requires an override); EUL = shared roofing_lbs typical_service_life 45"
+    }
+  ]
+}

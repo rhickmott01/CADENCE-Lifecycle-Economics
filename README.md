@@ -1,6 +1,33 @@
 # CADENCE-Lifecycle-Economics
 
-**Status: tested standalone lifecycle research implementation; production CADENCE integration and water-damage calibration remain pending.**
+**Status (December 4, 2026): adjustable standalone research model driven by real CADENCE hazard and HAZUS data, with interior and contents water damage calibrated to HAZUS. Installed and maintenance costs remain synthetic placeholders; production CADENCE integration is a proposal only.**
+
+## Quick start: the adjustable model
+
+```bash
+python -m pip install -e '.[dev,report]'
+python -m cadence_lifecycle.model config/scenarios/durham_example.json --output-root outputs/model
+python -m cadence_lifecycle.model config/scenarios/nc_two_house_example.json --output-root outputs/model
+pytest -q                               # fast suite
+CADENCE_DATA_TESTS=1 pytest -q          # also reads GEV, climate and Box HAZUS data
+```
+
+A scenario JSON lists any number of **assets**. Each asset has its own coordinates,
+five-digit county FIPS, state, IECC climate zone, terrain and existing roof, plus a
+**house** (Hazus RES1 construction class, height class, basement, floor and roof area,
+bedrooms). It also lists **roof options** (Portfolio IDs `BASELINE_CURRENT`, `NEW_ASPHALT`,
+`NEW_METAL`, `NEW_TILE`) and the financial settings. Durham is only the example. Copy a
+scenario file and change values to model other houses and localities; no code changes are
+needed. Data paths (CADENCE GEV and climate files, Box HAZUS partitions, shared reference
+data, CADENCE source) are also set in the file.
+
+Each run writes a write-once Parquet run with component NPV contributions, BCR and
+discounted payback (`decision_metrics`), and the intermediate tables: hazard nodes, water
+calibration fit, conditional loss curves, exposure, price conversions and disposal.
+
+Read first: [final decisions](docs/FINAL_DECISIONS.md), [wind-to-water bridge](docs/wind_water_bridge.md),
+and [before/after flow](docs/architecture_flow.md). The sections below describe the earlier
+pilot and exchange components, which the model reuses.
 
 This package independently evaluates roofing lifecycle alternatives while preserving CADENCE's ownership of actual stock-flow state and decision rules. It does **not** modify the original CADENCE repository. An opt-in read-only subprocess bridge reuses selected CADENCE reference calculations without importing its engine into this package's process.
 
